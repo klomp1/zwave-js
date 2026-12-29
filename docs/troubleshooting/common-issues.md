@@ -18,6 +18,12 @@ _...and no, this can not be caused by a software update, even if that is when yo
 
 ## Inclusion finds no new devices
 
+For manual inclusion, check the `AddNodeToNetwork` status reports in the [debug driver log](troubleshooting/index.md). Follow one attempt from start to stop.
+
+- `Ready` means the controller is listening. `NodeFound` is the first indication that it detected a candidate.
+- If the log shows `Ready`, a stop request and then `Done` without `NodeFound`, the controller acknowledged the stop. The log shows no device detection during that attempt. Check the items below before investigating security or the device configuration.
+- If `NodeFound` appears, check which status followed it. When reporting a problem, include the complete attempt so the transition from discovery to adding the device is visible.
+
 This can have multiple reasons:
 
 **Bad connection between the controller and the device**\
@@ -30,7 +36,7 @@ Check that the device is for the correct region. If it is, check and possibly ch
 Check the device manual on how to put it into inclusion mode. Some devices require a button press, others a sequence of button presses.
 
 **The device is still included in another network**\
-Exclude the devide first, then try to include it again. Exclusion can be done using Z-Wave JS and will end without a message or with a message indicating that no device was excluded. This is normal.
+Exclude the device first, then try to include it again. Exclusion can be done using Z-Wave JS and will end without a message or with a message indicating that no device was excluded. This is normal.
 
 **The device is out of range**\
 Some older devices do not support network-wide inclusion, or lower their transmit power for inclusion. Move the device closer to the controller or vice-versa, then try again. After everything is back in its place, rebuild the routes for the new device.
